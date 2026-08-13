@@ -1,0 +1,277 @@
+/* styles/global.css
+   PraxiaOne UI Standards
+*/
+@import url("./tokens.css");
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background: var(--grad-hero);
+    background-size: 100% 100%;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    line-height: var(--lh-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: var(--ring);
+}
+
+/* Containers */
+.px-container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--s-8);
+}
+
+/* App layout */
+.px-app {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+}
+
+.px-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: var(--s-6) var(--s-4);
+    background: var(--panel);
+    border-right: var(--border-w) solid var(--divider);
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+.px-main {
+    min-height: 100vh;
+}
+
+.px-topnav {
+    position: sticky;
+    top: 0;
+    height: var(--topnav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--s-8);
+    background: var(--surface);
+    backdrop-filter: blur(var(--glass-blur));
+    border-bottom: var(--border-w) solid var(--divider);
+    z-index: 10;
+}
+
+.px-content {
+    padding: var(--s-8);
+}
+
+/* Glass cards */
+.px-card {
+    background: var(--card);
+    backdrop-filter: blur(var(--glass-blur));
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-md);
+}
+
+.px-card--strong {
+    background: var(--card-strong);
+}
+
+/* Typography helpers */
+.h1 {
+    font-size: var(--text-3xl);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-bold);
+    letter-spacing: -0.02em;
+}
+
+.h2 {
+    font-size: var(--text-2xl);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-semibold);
+}
+
+.h3 {
+    font-size: var(--text-xl);
+    line-height: var(--lh-tight);
+    font-weight: var(--fw-semibold);
+}
+
+.p {
+    font-size: var(--text-md);
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--text-sm);
+    color: var(--muted-2);
+}
+
+/* Buttons */
+.px-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: 10px 16px;
+    border-radius: var(--r-sm);
+    border: var(--border-w) solid transparent;
+    cursor: pointer;
+    transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+    user-select: none;
+}
+
+.px-btn:active {
+    transform: translateY(1px);
+}
+
+.px-btn--primary {
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000 30%));
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.px-btn--primary:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.px-btn--secondary {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.px-btn--secondary:hover {
+    background: color-mix(in srgb, var(--panel) 85%, transparent);
+}
+
+.px-btn--ghost {
+    background: transparent;
+    color: var(--muted);
+}
+
+.px-btn--ghost:hover {
+    background: color-mix(in srgb, var(--panel) 80%, transparent);
+}
+
+/* Inputs */
+.px-field {
+    display: grid;
+    gap: var(--s-2);
+}
+
+.px-label {
+    font-size: var(--text-sm);
+    color: var(--muted);
+    font-weight: var(--fw-medium);
+}
+
+.px-input,
+.px-select,
+.px-textarea {
+    width: 100%;
+    background: var(--panel);
+    color: var(--text);
+    border: var(--border-w) solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 12px 12px;
+    outline: none;
+    transition: border-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease);
+}
+
+.px-input:focus,
+.px-select:focus,
+.px-textarea:focus {
+    border-color: color-mix(in srgb, var(--primary) 65%, var(--border));
+    box-shadow: 0 0 0 var(--focus-w) var(--ring);
+}
+
+/* Badges */
+.px-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--panel) 85%, transparent);
+    border: var(--border-w) solid var(--divider);
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+/* Sidebar nav */
+.px-nav {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-6);
+}
+
+.px-nav a {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    color: var(--muted);
+    border: var(--border-w) solid transparent;
+    transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+
+.px-nav a:hover {
+    background: color-mix(in srgb, var(--panel) 80%, transparent);
+    color: var(--text);
+}
+
+.px-nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 14%, var(--panel));
+    border-color: color-mix(in srgb, var(--primary) 22%, var(--divider));
+    color: var(--text);
+}
+
+/* Section dividers */
+.px-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: var(--s-6) 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .px-app {
+        grid-template-columns: 1fr;
+    }
+
+    .px-sidebar {
+        position: relative;
+        height: auto;
+    }
+}

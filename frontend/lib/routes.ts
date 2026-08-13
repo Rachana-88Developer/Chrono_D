@@ -1,0 +1,16 @@
+export const ROUTES = {
+    HOME: "/",
+    DASHBOARD: "/dashboard",
+    PROFILE: "/profile",
+    DATA_SOURCES: "/data",
+    CARE_PLAN: "/data/care-plan",
+    LABS: "/data/labs",
+    WEARABLES: "/data/wearables",
+    MEDS: "/data/meds",
+    INSIGHTS: "/insights",
+    RECOMMENDATIONS: "/recommendations",
+    TELEHEALTH: "/telehealth",
+    CONSENT: "/consent",
+    SETTINGS: "/settings",
+    SUPPORT: "/support",
+};

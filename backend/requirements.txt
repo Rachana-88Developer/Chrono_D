@@ -1,0 +1,16 @@
+django
+djangorestframework
+django-cors-headers
+pymysql
+sentence-transformers
+transformers
+qdrant-client
+torch
+torchvision
+torchaudio
+PyJWT
+cryptography
+pypdf
+python-docx
+django-extensions
+accelerate
